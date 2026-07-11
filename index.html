@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐙淡路島タコ釣り大冒険ノート🐙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea-deep:#0B3D62;
+    --sea-mid:#1476A6;
+    --sea-bright:#26C3D6;
+    --sun:#FFC93C;
+    --coral:#FF6F59;
+    --sand:#FFF6E3;
+    --ink:#173047;
+    --ok:#2FBF71;
+    --card:#ffffff;
+    --shadow: 0 10px 30px rgba(11,61,98,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Zen Maru Gothic','Hiragino Maru Gothic Pro',sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, #6FE3E0 0%, transparent 45%),
+      radial-gradient(circle at 90% 10%, #FFE3A3 0%, transparent 35%),
+      linear-gradient(180deg,var(--sea-bright) 0%, var(--sea-mid) 35%, var(--sea-deep) 100%);
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  a{color:var(--sea-deep);}
+
+  /* ---------- bubbles background ---------- */
+  .bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:.55;}
+  .bubble{
+    position:absolute;bottom:-60px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.05));
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0);opacity:.8;}
+    100%{transform:translateY(-120vh) translateX(30px);opacity:0;}
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:relative;z-index:1;
+    text-align:center;
+    padding:36px 16px 26px;
+    color:#fff;
+  }
+  header h1{
+    font-family:'Yusei Magic',sans-serif;
+    font-size:clamp(1.6rem,5vw,2.6rem);
+    margin:0 0 8px;
+    text-shadow:0 4px 0 rgba(0,0,0,.15);
+    line-height:1.3;
+  }
+  header .octo-emoji{
+    display:inline-block;
+    animation:wiggle 2.4s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{transform:rotate(-8deg);}
+    50%{transform:rotate(8deg);}
+  }
+  header p.lead{
+    max-width:560px;margin:0 auto;font-size:1rem;opacity:.95;line-height:1.8;
+  }
+
+  /* ---------- tabs ---------- */
+  nav.tabs{
+    position:sticky;top:0;z-index:5;
+    display:flex;gap:8px;overflow-x:auto;
+    padding:10px 12px;
+    background:rgba(11,61,98,.92);
+    backdrop-filter: blur(6px);
+    box-shadow:0 4px 16px rgba(0,0,0,.25);
+    -webkit-overflow-scrolling:touch;
+  }
+  nav.tabs::-webkit-scrollbar{height:4px;}
+  nav.tabs button{
+    flex:0 0 auto;
+    font-family:'Zen Maru Gothic',sans-serif;
+    font-weight:700;
+    font-size:.92rem;
+    border:none;
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    padding:10px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.2s;
+    white-space:nowrap;
+  }
+  nav.tabs button:hover{background:rgba(255,255,255,.25);}
+  nav.tabs button.active{
+    background:var(--sun);
+    color:var(--ink);
+    box-shadow:0 4px 14px rgba(255,201,60,.5);
+    transform:translateY(-1px);
+  }
+
+  main{
+    position:relative;z-index:1;
+    max-width:920px;margin:0 auto;padding:22px 16px 10px;
+  }
+  section.panel{display:none;animation:fadein .35s ease;}
+  section.panel.active{display:block;}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  h2.section-title{
+    font-family:'Yusei Magic',sans-serif;
+    color:#fff;
+    font-size:clamp(1.2rem,3.6vw,1.6rem);
+    text-align:center;
+    margin:6px 0 20px;
+    text-shadow:0 3px 0 rgba(0,0,0,.2);
+  }
+  p.section-sub{
+    text-align:center;color:#EAF7FF;max-width:640px;margin:-8px auto 22px;
+    font-size:.92rem;line-height:1.8;
+  }
+
+  /* ---------- generic card ---------- */
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:20px;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;width:8px;height:100%;
+    background:linear-gradient(180deg,var(--coral),var(--sun));
+  }
+  .card-inner{padding-left:10px;}
+
+  /* ---------- spot cards ---------- */
+  .spot-card h3{
+    font-family:'Yusei Magic',sans-serif;
+    font-size:1.15rem;color:var(--sea-deep);
+    margin:0 0 4px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .tag{
+    display:inline-block;font-size:.7rem;font-weight:700;
+    padding:3px 10px;border-radius:999px;color:#fff;
+  }
+  .tag.beginner{background:var(--ok);}
+  .tag.middle{background:#F2A93B;}
+  .tag.expert{background:var(--coral);}
+  .spot-area{color:#6b7c8a;font-size:.85rem;margin-bottom:10px;}
+  .spot-card iframe{
+    width:100%;height:230px;border:0;border-radius:14px;
+    margin:10px 0;display:block;background:#eee;
+  }
+  .spot-feature{
+    background:var(--sand);border-radius:14px;padding:12px 14px;
+    font-size:.92rem;line-height:1.75;margin-bottom:8px;
+  }
+  .spot-tip{
+    font-size:.9rem;line-height:1.7;color:#3b4b58;
+    margin-bottom:8px;
+  }
+  .spot-tip b{color:var(--coral);}
+  .spot-detail-grid{
+    display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px;
+  }
+  @media(min-width:640px){.spot-detail-grid{grid-template-columns:1fr 1fr;}}
+  .spot-detail-item{
+    background:#F3FAFD;border-radius:12px;padding:10px 12px;
+    font-size:.85rem;line-height:1.75;color:#3b4b58;
+  }
+  .spot-detail-item b{
+    display:block;color:var(--sea-deep);margin-bottom:2px;font-size:.82rem;
+  }
+
+  /* ---------- season / tide ---------- */
+  .month-grid{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0;
+  }
+  .month-cell{
+    text-align:center;border-radius:10px;padding:8px 2px;font-size:.78rem;font-weight:700;
+    background:#eef4f8;color:#8ba0ab;
+  }
+  .month-cell.peak{background:var(--coral);color:#fff;}
+  .month-cell.good{background:var(--sun);color:var(--ink);}
+  .legend{display:flex;gap:16px;justify-content:center;font-size:.8rem;flex-wrap:wrap;margin-bottom:6px;color:#3b4b58;}
+  .legend span::before{content:"●";margin-right:4px;}
+  .legend .l-peak::before{color:var(--coral);}
+  .legend .l-good::before{color:var(--sun);}
+  .legend .l-off::before{color:#c8d6dd;}
+
+  .time-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+  .time-chip{
+    flex:1 1 140px;background:var(--sand);border-radius:14px;padding:14px;text-align:center;
+  }
+  .time-chip .big{font-size:1.6rem;display:block;margin-bottom:4px;}
+  .time-chip small{color:#6b7c8a;}
+
+  /* ---------- weather widget ---------- */
+  .weather-status{
+    font-size:.85rem;color:#6b7c8a;text-align:center;margin-bottom:10px;
+  }
+  .weather-status button{
+    background:var(--sea-mid);color:#fff;border:none;padding:8px 16px;border-radius:999px;
+    font-weight:700;cursor:pointer;font-family:'Zen Maru Gothic',sans-serif;font-size:.85rem;
+  }
+  .weather-row{
+    display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;
+  }
+  .weather-chip{
+    flex:0 0 auto;min-width:78px;background:var(--sand);border-radius:14px;
+    padding:10px 8px;text-align:center;
+  }
+  .weather-chip .hour{font-size:.78rem;font-weight:700;color:var(--sea-deep);}
+  .weather-chip .wemoji{font-size:1.5rem;display:block;margin:4px 0;}
+  .weather-chip .temp{font-size:.92rem;font-weight:700;}
+  .weather-chip .pop{font-size:.72rem;color:#1476A6;}
+  .weather-place{text-align:center;font-size:.85rem;color:#6b7c8a;margin-bottom:12px;}
+
+  /* ---------- tackle ---------- */
+  .rig-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+  @media(min-width:640px){.rig-grid{grid-template-columns:1fr 1fr 1fr;}}
+  .rig-card{
+    background:var(--sand);border-radius:16px;padding:16px;text-align:left;
+  }
+  .rig-card .emoji{font-size:2rem;}
+  .rig-card h4{margin:6px 0 4px;color:var(--sea-deep);font-family:'Yusei Magic',sans-serif;font-size:1rem;}
+  .rig-card p{font-size:.86rem;line-height:1.7;margin:0;color:#3b4b58;}
+
+  .step-list{counter-reset:step;list-style:none;padding:0;margin:16px 0;}
+  .step-list li{
+    counter-increment:step;position:relative;
+    background:#fff;border-radius:14px;padding:14px 14px 14px 52px;
+    margin-bottom:10px;box-shadow:0 4px 12px rgba(11,61,98,.08);
+    font-size:.92rem;line-height:1.7;
+  }
+  .step-list li::before{
+    content:counter(step);position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    background:var(--sea-mid);color:#fff;width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Yusei Magic',sans-serif;
+  }
+
+  .rule-box{
+    background:#FFF1E8;border:2px dashed var(--coral);border-radius:16px;
+    padding:14px 16px;font-size:.88rem;line-height:1.8;color:#6b3a2e;margin-top:16px;
+  }
+  .rule-box b{color:var(--coral);}
+
+  /* ---------- ecology ---------- */
+  .fact-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(min-width:640px){.fact-grid{grid-template-columns:1fr 1fr;}}
+  .fact-card{
+    background:linear-gradient(135deg,#fff, #EAF7FF);
+    border-radius:18px;padding:16px;box-shadow:0 4px 14px rgba(11,61,98,.1);
+  }
+  .fact-card .emoji{font-size:1.8rem;}
+  .fact-card h4{margin:6px 0 6px;color:var(--sea-deep);font-family:'Yusei Magic',sans-serif;font-size:1rem;}
+  .fact-card p{font-size:.88rem;line-height:1.75;margin:0;color:#3b4b58;}
+
+  .quiz-box{
+    background:var(--sea-deep);color:#fff;border-radius:20px;padding:20px;margin-top:22px;text-align:center;
+  }
+  .quiz-box h4{font-family:'Yusei Magic',sans-serif;margin-top:0;}
+  .quiz-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+  .quiz-opts button{
+    background:#fff;color:var(--sea-deep);border:none;padding:10px 18px;border-radius:999px;
+    font-weight:700;cursor:pointer;font-family:'Zen Maru Gothic',sans-serif;
+  }
+  .quiz-opts button.correct{background:var(--ok);color:#fff;}
+  .quiz-opts button.wrong{background:var(--coral);color:#fff;}
+  #quizResult{margin-top:10px;font-weight:700;min-height:1.4em;}
+
+  /* ---------- recipes ---------- */
+  .recipe-card h3{
+    font-family:'Yusei Magic',sans-serif;color:var(--sea-deep);margin:0 0 6px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .recipe-meta{display:flex;gap:14px;font-size:.8rem;color:#6b7c8a;margin-bottom:10px;flex-wrap:wrap;}
+  .recipe-meta span{background:var(--sand);padding:4px 10px;border-radius:999px;}
+  .recipe-cols{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(min-width:640px){.recipe-cols{grid-template-columns:1fr 1.4fr;}}
+  .ingredients ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.9;}
+  .steps ol{margin:0;padding-left:20px;font-size:.9rem;line-height:1.85;}
+  .recipe-note{
+    margin-top:10px;font-size:.85rem;background:#FFF8E5;border-radius:12px;padding:10px 12px;color:#7a5c00;
+  }
+
+  /* ---------- links ---------- */
+  .link-check{
+    background:#EAFBF1;border:1px solid var(--ok);color:#1c7a45;
+    border-radius:14px;padding:12px 16px;font-size:.85rem;line-height:1.7;margin-bottom:18px;
+  }
+  .link-group h3{
+    font-family:'Yusei Magic',sans-serif;color:var(--sea-deep);font-size:1rem;margin:22px 0 10px;
+  }
+  .link-item{
+    display:flex;align-items:flex-start;gap:10px;background:#fff;border-radius:14px;
+    padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 10px rgba(11,61,98,.08);
+    text-decoration:none;color:var(--ink);transition:.15s;
+  }
+  .link-item:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,61,98,.16);}
+  .link-item .status{
+    flex:0 0 auto;background:var(--ok);color:#fff;font-size:.7rem;font-weight:700;
+    padding:2px 8px;border-radius:999px;margin-top:2px;
+  }
+  .link-item .txt strong{display:block;font-size:.92rem;margin-bottom:2px;}
+  .link-item .txt small{color:#6b7c8a;font-size:.78rem;line-height:1.6;display:block;}
+
+  footer{
+    position:relative;z-index:1;text-align:center;color:#EAF7FF;font-size:.8rem;padding:30px 16px 10px;opacity:.85;
+  }
+  .heart{color:var(--coral);}
+
+  /* ---------- in-app browser banner ---------- */
+  .inapp-banner{
+    display:none;
+    position:relative;z-index:10;
+    background:var(--sun);color:var(--ink);
+    text-align:center;font-size:.85rem;line-height:1.75;
+    padding:12px 16px;
+  }
+  .inapp-banner b{color:var(--coral);}
+</style>
+</head>
+<body>
+
+<div class="inapp-banner" id="inappBanner">
+  ⚠️ <b>LINEやFacebookのアプリ内ブラウザで開いています。</b>地図や天気情報が正しく表示されないことがあるので、右上の「…」または「⋮」メニューから<b>「ブラウザで開く」</b>を選んでね！
+</div>
+
+<div class="bubbles" id="bubbles"></div>
+
+<header>
+  <h1><span class="octo-emoji">🐙🐙🐙</span> 淡路島タコ釣り大冒険ノート <span class="octo-emoji">🐙🐙🐙</span></h1>
+  <p class="lead">淡路島の海でマダコを釣り上げよう！釣り場マップから仕掛け、タコの生態、釣ったあとの美味しい食べ方まで…情報てんこ盛りでお届け。読んだらすぐ海に行きたくなる、わくわくタコ図鑑です♪</p>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="spots" class="active">🗺️ 釣り場ガイド</button>
+  <button data-tab="season">🌊 時期と潮</button>
+  <button data-tab="rig">🎣 仕掛け＆釣り方</button>
+  <button data-tab="landing">🐙 釣れた後の対処法</button>
+  <button data-tab="bio">🧬 タコの生態</button>
+  <button data-tab="food">🍳 タコ料理</button>
+  <button data-tab="culture">🎭 タコ文化百科</button>
+  <button data-tab="links">🔗 参考リンク</button>
+</nav>
+
+<main>
+
+  <!-- ============ 1. 釣り場ガイド ============ -->
+  <section class="panel active" id="spots">
+    <h2 class="section-title">🗺️ 淡路島 タコ釣りスポットガイド</h2>
+    <p class="section-sub">漁港ごとに地図とタコがいそうなポイント、初心者向け度をまとめました。行く前にマップでイメージトレーニング！</p>
+    <div id="spotList"></div>
+    <div class="rule-box">
+      ⚠️ <b>大事なお約束：</b>淡路島はほぼ全域でタコに漁業権が設定されている海域があります。竿とルアー（タコエギ・タコジグ）を使った遊漁は認められている場所が多いですが、漁港・地域によってルールが違うので、現地の看板・漁協の案内は必ず確認してね。仕掛けの数やハリの形（全周ハリ禁止など）にもルールがある港が多いよ。ゴミは持ち帰り、私有地や係留船には近づかないこと！
+    </div>
+  </section>
+
+  <!-- ============ 2. 時期と潮 ============ -->
+  <section class="panel" id="season">
+    <h2 class="section-title">🌊 いつ行く？時期・時間帯・潮のはなし</h2>
+    <p class="section-sub">タコ釣りは「シーズン」と「潮」を知っているかどうかで釣果が大きく変わるよ。</p>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">📡 現在地のこの先の天気予報</h3>
+      <div class="weather-place" id="weatherPlace">位置情報を取得すると、現在地のこの先24時間の天気が見られるよ。</div>
+      <div class="weather-status" id="weatherStatus">
+        <button id="weatherBtn">📍 現在地の天気を見る</button>
+      </div>
+      <div class="weather-row" id="weatherRow"></div>
+    </div></div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">📅 ベストシーズンはいつ？</h3>
+      <div class="legend">
+        <span class="l-peak">最盛期（6〜8月）</span>
+        <span class="l-good">釣れる時期</span>
+        <span class="l-off">オフシーズン</span>
+      </div>
+      <div class="month-grid">
+        <div class="month-cell">1月</div><div class="month-cell">2月</div><div class="month-cell">3月</div>
+        <div class="month-cell good">4月</div><div class="month-cell good">5月</div><div class="month-cell peak">6月</div>
+        <div class="month-cell peak">7月</div><div class="month-cell peak">8月</div><div class="month-cell good">9月</div>
+        <div class="month-cell good">10月</div><div class="month-cell">11月</div><div class="month-cell">12月</div>
+      </div>
+      <p style="font-size:.9rem;line-height:1.8;">
+        マダコは水温が上がる5月頃から動きが活発になり、産卵前でエサを求めてよく動く<b>6〜8月が最盛期</b>。数釣りを楽しみたいならこの時期がおすすめ。
+        秋（9〜10月）も引き続き狙い目で、冬場は数こそ減るものの、明石海峡など潮の速い場所では脂がのった大型が上がることもあるよ。まさに「小さいタコの夏、大きいタコの冬」！
+      </p>
+    </div></div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">⏰ 狙い目の時間帯</h3>
+      <div class="time-row">
+        <div class="time-chip"><span class="big">🌅</span><b>朝マズメ</b><br><small>日の出前後。夜からの捕食活動が続く狙い目タイム</small></div>
+        <div class="time-chip"><span class="big">🌙</span><b>夜間</b><br><small>マダコは夜行性！最も活発に巣穴から出てエサを探す</small></div>
+        <div class="time-chip"><span class="big">🌇</span><b>夕マズメ</b><br><small>これから始まる夜の活動の前哨戦。狙い目</small></div>
+        <div class="time-chip"><span class="big">☀️</span><b>日中</b><br><small>釣れないわけではないが、岩陰・テトラの隙間を集中的に</small></div>
+      </div>
+    </div></div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">🌊 潮のタイミングも超重要</h3>
+      <p style="font-size:.9rem;line-height:1.8;">
+        タコは潮がよく動いている時間帯に活性が上がる傾向があるよ。潮止まり（満潮・干潮の前後で潮がほぼ動かない時間）はアタリが遠のきがちなので、<b>潮が動き始める・動いている時間</b>を狙って港へ行こう。
+        出発前には潮見表をチェックするのが釣り上手への近道！淡路島（洲本）付近の公式データは気象庁の潮位表で確認できます。
+      </p>
+      <a class="link-item" href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=ST" target="_blank" rel="noopener">
+        <span class="status">✅動作確認済</span>
+        <span class="txt"><strong>気象庁 潮位表（洲本）</strong><small>淡路島・洲本の満潮・干潮時刻がわかる公式データ</small></span>
+      </a>
+    </div></div>
+  </section>
+
+  <!-- ============ 3. 仕掛け＆釣り方 ============ -->
+  <section class="panel" id="rig">
+    <h2 class="section-title">🎣 仕掛け・道具・釣り方のコツ</h2>
+    <p class="section-sub">タコ釣りは仕掛けの種類を知っておくだけで釣果がグッと変わるよ。まずは代表的な3つの仕掛けから。</p>
+
+    <div class="rig-grid">
+      <div class="rig-card">
+        <div class="emoji">🦑</div>
+        <h4>タコエギ</h4>
+        <p>イカ用のエギに似ているけど、針が大きく上向きについていて根がかりしにくいのが特徴。エサ不要で手軽、キャストして広く探れるので今いちばん人気の仕掛け。色は白・黒・赤・黄色を揃えておくと安心。</p>
+      </div>
+      <div class="rig-card">
+        <div class="emoji">🦀</div>
+        <h4>タコテンヤ</h4>
+        <p>板状のオモリに針がついていて、カニなどのエサを巻きつけて使う昔ながらの仕掛け。エサがある分タコが長く抱きついてくれるのでアタリが分かりやすく、実は初心者向き。大型狙いや食いが渋い時にも強い。</p>
+      </div>
+      <div class="rig-card">
+        <div class="emoji">🐙</div>
+        <h4>タコジグ</h4>
+        <p>子ダコに似せたルアーが連なった仕掛け。堤防の壁際を上下に探る「バーチカル」な釣りに向いていて、船釣りでもド定番。足元にタコが張り付いていそうな場所で強い。</p>
+      </div>
+    </div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">🧰 揃えたい道具リスト</h3>
+      <p style="font-size:.9rem;line-height:1.9;">
+        🎣 タコ釣り用の硬めの竿（エギングロッドや投げ竿でもOK）　/　🎡 3000〜4000番のスピニングリール　/　🧵 PEライン2〜3号＋リーダー8号前後　/
+        🦑 タコエギ（白・黒・赤・黄）　/　🦀 タコテンヤ＆エサ（カニなど）　/　⚓ オモリ各種　/　🧦 <b>洗濯ネット</b>（タコの脱走防止に必須！）　/
+        🧤 軍手　/　🧊 クーラーボックス　/　🧻 タオル（タコは吸盤でヌルヌル張り付くので必携）
+      </p>
+    </div></div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">👣 釣り方の基本ステップ</h3>
+      <ul class="step-list">
+        <li><b>① 底を取る</b>：タコは海底にいる生き物。仕掛けをキャストしたら、まずしっかり海底まで沈めよう。</li>
+        <li><b>② ズル引き＆小突き</b>：底を切らないようにゆっくり引きずりつつ、時々竿先で小刻みに誘いを入れる。タコの好奇心を刺激！</li>
+        <li><b>③ 違和感＝チャンス</b>：仕掛けが急に重くなったり動かなくなったら、タコが抱きついたサイン。</li>
+        <li><b>④ しっかり抱かせてから大きくアワセ</b>：少し間を置いてじっくり抱き込ませてから、テンションを緩めずに一気に巻き上げよう。</li>
+        <li><b>⑤ 取り込みは慎重に</b>：足元まで寄せたら、タコが壁に張り付いて逃げる前に抜き上げる。取れたらすぐ洗濯ネットへ！</li>
+      </ul>
+    </div></div>
+
+    <div class="rule-box">
+      🐙 <b>豆知識：</b>タコは吸盤の力がとても強いので、素手で掴もうとすると逃げられがち。塩や真水をかけると驚いて自分から動き出す、という漁師さんの知恵もあるよ。
+    </div>
+  </section>
+
+  <!-- ============ 3.5 釣れた後の対処法 ============ -->
+  <section class="panel" id="landing">
+    <h2 class="section-title">🐙 やった、釣れた！～その後の完全対応マニュアル～</h2>
+    <p class="section-sub">タコが掛かってからが本当の勝負。取り込み・暴れタコの扱い方・下処理・持ち帰りまで、超詳しく解説するよ。</p>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">① まずは慌てず取り込み</h3>
+      <ul class="step-list">
+        <li>足元まで寄せてきても<b>テンションを緩めない</b>のが鉄則。緩めた瞬間にタコが違和感に気づいて離れてしまう。</li>
+        <li>堤防の壁やテトラにへばりつかれる前に、竿を立てて一気に抜き上げる。ためらうとその場で踏ん張られて厄介。</li>
+        <li>抜き上げる瞬間はタコが驚いて<b>スミを吐く</b>ことがあるので、自分の顔や服から少し逸れる向きで取り込もう。</li>
+        <li>タモ網を使う場合は、網の中でも脱走しようとするので、そのまま素早くバッカンへ移す。</li>
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">② 暴れるタコの落ち着かせ方・持ち方</h3>
+      <ul class="step-list">
+        <li>濡れタオルやバッカンの蓋で上から覆うと、視界がさえぎられて驚くほど大人しくなることが多い。</li>
+        <li>持つときは吸盤に指を絡め取られないよう、<b>胴（頭に見える部分）をしっかり素早く</b>つかむのがコツ。</li>
+        <li>タコの口は足の付け根の中心にある「カラストンビ」というくちばし状のもの。ここに指を近づけると咬まれることがあるので注意（毒はないが結構痛い）。</li>
+        <li>暴れて手に負えないときは、いったんバッカンの海水に戻して落ち着くのを待つのも手。焦って無理に押さえ込まないこと。</li>
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">③ 脱走を防ぐ（タコは脱走の達人！）</h3>
+      <ul class="step-list">
+        <li>釣れたらすぐに<b>洗濯ネット</b>に入れて口をしっかり縛り、海水を張ったバッカンやクーラーへ。これが最強の脱走対策。</li>
+        <li>フタ付きバケツでもフタの隙間から脱走することがあるので過信は禁物。ネット併用が安心。</li>
+        <li>海水はできるだけ新鮮なものに定期的に入れ替えると弱りにくい。</li>
+        <li>複数匹釣れた場合、同じ容器にまとめて入れるとストレスで共食いすることがあるため、できれば個別に分けて収容しよう。</li>
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">④ 締め方・下処理のやり方</h3>
+      <ul class="step-list">
+        <li><b>①締める：</b>目と目の間（脳がある部分）に包丁の先を入れて締めるか、頭（胴）を裏返して内臓を露出させる「目（頭）返し」という方法で締める。</li>
+        <li><b>②内臓を取る：</b>裏返した胴の中から、墨袋・内臓・眼球・くちばし（カラストンビ）を丁寧に取り除く。墨袋を潰すと生地や周りが真っ黒に汚れるので慎重に。</li>
+        <li><b>③ぬめり取り：</b>塩をたっぷりまぶしてよく揉み込み、ぬめりと汚れをしっかり落とす。足の吸盤の間も指でしごくように洗うと綺麗になる。</li>
+        <li><b>④仕上げ洗い：</b>流水でよくすすいで下処理完了。ここまでできれば、あとは茹でるなり刺身にするなりお好みで。</li>
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-inner">
+      <h3 style="font-family:'Yusei Magic';color:var(--sea-deep);margin-top:0;">⑤ 持ち帰り方・保存のコツ</h3>
+      <p style="font-size:.9rem;line-height:1.85;">
+        氷とタコが直接触れると身が締まりすぎたり傷んだりすることがあるので、氷はビニール袋などに包んでからクーラーに入れるのがおすすめ。下処理まで済ませておくと、帰宅後の調理がぐっと楽になる。
+        当日中に食べきれない場合は、生のまま冷凍すると食感が落ちやすいので、<b>一度茹でてから冷凍</b>するのが長持ちさせるコツ。冷凍しても1〜2週間程度を目安に食べきろう。
+      </p>
+    </div></div>
+
+    <div class="rule-box">
+      ⚠️ <b>安全上の超重要ポイント：</b>青いリング状の模様がある「ヒョウモンダコ」など、見慣れない色・模様のタコには猛毒を持つ種類がいる。少しでも「いつもと違う」と感じたら絶対に素手で触らず、その場でそっとリリースしよう。また、スミは衣類につくとシミになりやすいので取り込み時の服装にも注意。漁獲サイズ・数量に制限がある地域もあるので、ルールを超える分や小さすぎる個体は優しく海に戻す「キャッチ＆リリース」の心がけも大切だよ。
+    </div>
+  </section>
+
+  <!-- ============ 4. タコの生態 ============ -->
+  <section class="panel" id="bio">
+    <h2 class="section-title">🐙 マダコってこんな生き物！生態図鑑</h2>
+    <p class="section-sub">釣る前に知っておくと100倍楽しい、タコのふしぎな生態を集めました。</p>
+
+    <div class="fact-grid">
+      <div class="fact-card">
+        <div class="emoji">❤️❤️❤️</div>
+        <h4>心臓が3つもある！</h4>
+        <p>タコには心臓が3つ。1つは全身に血を送るポンプで、残り2つはそれぞれのエラに血を送る専用ポンプ。血液も人間と違って青色（銅を含むヘモシアニンという成分のため）なんだよ。</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">🧠</div>
+        <h4>足にも「考える力」がある</h4>
+        <p>タコの神経はかなりの部分が8本の足に分散していて、それぞれの足がある程度自分で判断して動けるといわれているよ。まるで足が8つの小さな相棒みたいだね。</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">🎨</div>
+        <h4>0.3秒で色が変わる！</h4>
+        <p>皮膚にびっしり並んだ色素細胞のおかげで、タコは一瞬で体の色や模様を周りの岩や砂そっくりに変えられる。天才的な擬態能力の持ち主。</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">💨</div>
+        <h4>スミを吐いて逃げる</h4>
+        <p>外敵（天敵はウツボ！）に襲われると、スミを吐いて煙幕をつくりその隙に逃げる。危険を感じると体をふくらませて威嚇することもあるよ。</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">🏠</div>
+        <h4>貝殻でお城を作る一人暮らし</h4>
+        <p>岩穴や隙間に「巣穴（デン）」を作って単独で暮らす、なわばり意識の強い生き物。巣の掃除もして、汚れた場所は嫌うきれい好きさんでもある。</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">🥚</div>
+        <h4>命がけの子育て</h4>
+        <p>メスは数万〜十数万個の卵を「海藤花（かいとうげ）」と呼ばれる房状に産みつけ、約1ヶ月間ほとんど何も食べずに卵を守り続ける。孵化を見届けると、その一生を終えてしまう…。とても切なくも美しい生き方だよ。</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">⏳</div>
+        <h4>寿命はたったの1〜2年</h4>
+        <p>あの大きな体に見合わず、マダコの寿命はとても短い。1年で数kgまで急成長し、繁殖を終えると一生を終える「駆け足の一生」を生きているんだ。</p>
+      </div>
+      <div class="fact-card">
+        <div class="emoji">🕳️</div>
+        <h4>脱走の達人</h4>
+        <p>骨がないやわらかい体のおかげで、タコは自分の目玉くらいの隙間があれば通り抜けられるといわれるほど。水槽から脱走した例も世界中で報告されている、驚きの柔軟ボディの持ち主。</p>
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <h4>🐙 わくわくミニクイズ</h4>
+      <p style="margin:0 0 4px;">Q. マダコの心臓はいくつある？</p>
+      <div class="quiz-opts" id="quizOpts">
+        <button data-correct="false">1つ</button>
+        <button data-correct="true">3つ</button>
+        <button data-correct="false">8つ</button>
+      </div>
+      <div id="quizResult"></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. タコ料理 ============ -->
+  <section class="panel" id="food">
+    <h2 class="section-title">🍳 釣ったタコを美味しく食べよう！</h2>
+    <p class="section-sub">せっかく釣ったタコは、新鮮なうちに美味しく食べるのがいちばんのごちそう。基本の茹で方から人気レシピまで。</p>
+
+    <div class="card recipe-card"><div class="card-inner">
+      <h3>🌊 基本の下処理＆茹でダコ</h3>
+      <div class="recipe-meta"><span>調理時間 約20分</span><span>難易度：かんたん</span></div>
+      <div class="recipe-cols">
+        <div class="ingredients">
+          <b>材料</b>
+          <ul><li>マダコ 1杯</li><li>塩 大さじ2〜3（ぬめり取り用）</li><li>お酢 少々（お湯に入れる）</li><li>氷水（締め用）</li></ul>
+        </div>
+        <div class="steps">
+          <b>作り方</b>
+          <ol>
+            <li>タコに塩をまぶし、よく揉んでぬめりを丁寧に落とす。流水でしっかり洗い流す。</li>
+            <li>足を持ち、沸騰したお湯（酢少々）に頭からゆっくり足先を入れて、全体を丸くカールさせるように茹でる。</li>
+            <li>お湯の温度は80〜90℃くらいを保つのがコツ。沸騰したお湯にそのまま長く入れすぎると身が硬くなるので注意。</li>
+            <li>サイズに応じて5〜10分ほど茹で、足が鮮やかな赤色になったらOK。</li>
+            <li>茹で上がったらすぐに氷水にとって急冷。ぷりっとした食感になり旨味も閉じ込められる。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="recipe-note">💡 冷めたら食べやすく切って、お刺身・酢の物・タコわさ・おでんの具にも大活躍！</div>
+    </div></div>
+
+    <div class="card recipe-card"><div class="card-inner">
+      <h3>🐙 みんな大好き たこ焼き</h3>
+      <div class="recipe-meta"><span>調理時間 約40分</span><span>難易度：ふつう</span></div>
+      <div class="recipe-cols">
+        <div class="ingredients">
+          <b>材料（目安）</b>
+          <ul><li>茹でダコ 200g（さいの目切り）</li><li>たこ焼き粉 200g</li><li>だし汁 600ml</li><li>卵 2個</li><li>天かす・紅しょうが・青ねぎ お好みで</li><li>キャベツ 適量（みじん切り）</li></ul>
+        </div>
+        <div class="steps">
+          <b>作り方</b>
+          <ol>
+            <li>たこ焼き粉・だし汁・卵を混ぜて生地を作る。</li>
+            <li>熱したたこ焼き器の型に油をひき、生地を流し込む。</li>
+            <li>タコ・キャベツ・天かす・紅しょうがを具として入れる。</li>
+            <li>竹串でくるくる回しながら丸く成形し、全体がこんがりするまで焼く。</li>
+            <li>ソース・マヨネーズ・青のり・かつお節をたっぷりかけて完成！</li>
+          </ol>
+        </div>
+      </div>
+      <div class="recipe-note">💡 関西では家庭にたこ焼き器がある家も多く、釣ったタコで作ればまさに「釣って食べる」の醍醐味！</div>
+    </div></div>
+
+    <div class="card recipe-card"><div class="card-inner">
+      <h3>🍋 タコとキュウリの酢の物</h3>
+      <div class="recipe-meta"><span>調理時間 約15分</span><span>難易度：かんたん</span></div>
+      <div class="recipe-cols">
+        <div class="ingredients">
+          <b>材料</b>
+          <ul><li>茹でダコ 100g（薄切り）</li><li>キュウリ 1本</li><li>塩 少々</li><li>酢 大さじ2</li><li>砂糖 大さじ1</li><li>薄口しょうゆ 小さじ1</li></ul>
+        </div>
+        <div class="steps">
+          <b>作り方</b>
+          <ol>
+            <li>キュウリは薄切りにして塩もみし、水気を絞る。</li>
+            <li>酢・砂糖・しょうゆを混ぜて合わせ酢を作る。</li>
+            <li>タコとキュウリを合わせ酢で和えて、冷蔵庫で少し冷やす。</li>
+            <li>器に盛り付けたら完成。さっぱりして夏にぴったりの一品。</li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="card recipe-card"><div class="card-inner">
+      <h3>🧅 タコとにんにくのカルパッチョ</h3>
+      <div class="recipe-meta"><span>調理時間 約15分</span><span>難易度：かんたん</span></div>
+      <div class="recipe-cols">
+        <div class="ingredients">
+          <b>材料</b>
+          <ul><li>茹でダコ 150g（薄切り）</li><li>玉ねぎ 1/4個（薄切り）</li><li>オリーブオイル 大さじ2</li><li>レモン汁 大さじ1</li><li>塩・こしょう 少々</li><li>パセリ 適量</li></ul>
+        </div>
+        <div class="steps">
+          <b>作り方</b>
+          <ol>
+            <li>玉ねぎは水にさらして辛味を抜き、水気をよく切る。</li>
+            <li>皿にタコを並べ、玉ねぎを散らす。</li>
+            <li>オリーブオイル・レモン汁・塩こしょうを混ぜたドレッシングをかける。</li>
+            <li>刻みパセリを散らして完成。おしゃれな一皿に！</li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ============ 5.5 タコ文化百科 ============ -->
+  <section class="panel" id="culture">
+    <h2 class="section-title">🎭 タコ文化百科 〜歴史・物語・映画・ことば〜</h2>
+    <p class="section-sub">タコにまつわる歴史・伝説・映画・小説・芸術・ことばを20個集めました。読めば誰かに話したくなるタコ雑学集。</p>
+    <div id="cultureList"></div>
+  </section>
+
+  <!-- ============ 6. 参考リンク ============ -->
+  <section class="panel" id="links">
+    <h2 class="section-title">🔗 参考リンク集</h2>
+    <div class="link-check">✅ 掲載しているリンクは、このノートを作成した時点（2026年7月）で実際にページが開けることを確認済みです。とはいえサイトの都合で内容が変わることもあるので、その点はご了承を！</div>
+
+    <div class="link-group">
+      <h3>🗺️ 淡路島タコ釣り・釣り場情報</h3>
+      <a class="link-item" href="https://www.gurutto-awajishima.com/awaji-octopus-fishing/" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>淡路島タコ釣りの魅力とコツ｜ぐるっと淡路島</strong><small>ベストシーズンやポイントを解説する地元観光サイトの記事</small></span>
+      </a>
+      <a class="link-item" href="https://www.awajitakota.com/entry/2017/08/08/232237" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>たこ釣りの聖地といえば仮屋漁港（淡路島）</strong><small>実釣レポートブログ。現地の雰囲気がわかる一本</small></span>
+      </a>
+      <a class="link-item" href="https://www.turibunekanemo.com/" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>淡路島 釣り船 KANEMO</strong><small>初心者・女性・お子様も安心の船タコ釣り体験</small></span>
+      </a>
+      <a class="link-item" href="https://www.hokuto-fishing.jp/" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>釣り船 淡路島｜北斗</strong><small>タコ・真鯛・青物を狙える遊漁船情報</small></span>
+      </a>
+    </div>
+
+    <div class="link-group">
+      <h3>🎣 仕掛け・釣り方の解説</h3>
+      <a class="link-item" href="https://tsurihack.com/8495" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>タコ釣りの仕掛けは5パターン｜TSURI HACK</strong><small>元釣具屋さんによる仕掛け完全解説</small></span>
+      </a>
+      <a class="link-item" href="https://tsurihack.com/5715" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>タコテンヤ超入門｜TSURI HACK</strong><small>仕掛け・エサ・数釣りのコツ</small></span>
+      </a>
+      <a class="link-item" href="https://www.ishiguro-gr.com/know/fishing-guide/detail.php?id=90" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>タコエギ・タコテンヤ｜釣具のイシグロ</strong><small>道具選びの基本がまとまった初心者向けページ</small></span>
+      </a>
+    </div>
+
+    <div class="link-group">
+      <h3>🐙 タコの生態をもっと知りたい人向け</h3>
+      <a class="link-item" href="https://www.honda.co.jp/fishing/picture-book/madako/" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>マダコ｜釣魚図鑑｜Honda釣り倶楽部</strong><small>特徴・仕掛け・さばき方までまとまった公式図鑑</small></span>
+      </a>
+      <a class="link-item" href="https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%80%E3%82%B3" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>マダコ｜Wikipedia</strong><small>分類・生態・行動について詳しく知りたい人向け</small></span>
+      </a>
+    </div>
+
+    <div class="link-group">
+      <h3>🌊 潮のタイミングを調べる</h3>
+      <a class="link-item" href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=ST" target="_blank" rel="noopener">
+        <span class="status">✅</span>
+        <span class="txt"><strong>気象庁 潮位表（洲本）</strong><small>淡路島エリアの満潮・干潮時刻の公式予測データ</small></span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  🐙 このノートを読んで、素敵なタコ釣りの思い出ができますように <span class="heart">♥</span> made by papa
+</footer>
+
+<script>
+// ---------- in-app browser detection (LINE / Facebook) ----------
+(function(){
+  const ua = navigator.userAgent || '';
+  const isLine = /Line\//i.test(ua);
+  const isFacebook = /FBAN|FBAV|FB_IAB/i.test(ua);
+  if(isLine || isFacebook){
+    const banner = document.getElementById('inappBanner');
+    if(banner) banner.style.display = 'block';
+  }
+})();
+
+// ---------- tabs ----------
+const tabButtons = document.querySelectorAll('nav.tabs button');
+const panels = document.querySelectorAll('section.panel');
+tabButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabButtons.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// ---------- bubbles ----------
+const bubbleContainer = document.getElementById('bubbles');
+for(let i=0;i<18;i++){
+  const b = document.createElement('div');
+  b.className='bubble';
+  const size = 6 + Math.random()*26;
+  b.style.width = size+'px';
+  b.style.height = size+'px';
+  b.style.left = Math.random()*100+'%';
+  b.style.animationDuration = (8+Math.random()*14)+'s';
+  b.style.animationDelay = (Math.random()*12)+'s';
+  bubbleContainer.appendChild(b);
+}
+
+// ---------- weather (current location, hourly) ----------
+function weatherEmoji(code){
+  if(code===0) return '☀️';
+  if(code===1) return '🌤️';
+  if(code===2) return '⛅';
+  if(code===3) return '☁️';
+  if(code===45||code===48) return '🌫️';
+  if([51,53,55,56,57].includes(code)) return '🌦️';
+  if([61,63,65,66,67,80,81,82].includes(code)) return '🌧️';
+  if([71,73,75,77,85,86].includes(code)) return '🌨️';
+  if([95,96,99].includes(code)) return '⛈️';
+  return '🌊';
+}
+
+function loadWeather(lat, lon){
+  const place = document.getElementById('weatherPlace');
+  const row = document.getElementById('weatherRow');
+  const status = document.getElementById('weatherStatus');
+  place.textContent = `現在地（緯度${lat.toFixed(2)} / 経度${lon.toFixed(2)}）周辺のこの先の天気`;
+  status.innerHTML = '<span style="color:#6b7c8a;">読み込み中…🌊</span>';
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation_probability,weathercode&timezone=auto&forecast_days=2`;
+  fetch(url)
+    .then(res=>res.json())
+    .then(data=>{
+      status.innerHTML='';
+      row.innerHTML='';
+      const times = data.hourly.time;
+      const temps = data.hourly.temperature_2m;
+      const pops = data.hourly.precipitation_probability;
+      const codes = data.hourly.weathercode;
+      const now = new Date();
+      let startIdx = times.findIndex(t=> new Date(t) >= now);
+      if(startIdx<0) startIdx = 0;
+      for(let i=startIdx; i<startIdx+12 && i<times.length; i++){
+        const d = new Date(times[i]);
+        const hourLabel = d.getHours()+'時';
+        const chip = document.createElement('div');
+        chip.className='weather-chip';
+        chip.innerHTML = `
+          <div class="hour">${hourLabel}</div>
+          <span class="wemoji">${weatherEmoji(codes[i])}</span>
+          <div class="temp">${Math.round(temps[i])}℃</div>
+          <div class="pop">☔${pops[i]}%</div>`;
+        row.appendChild(chip);
+      }
+    })
+    .catch(()=>{
+      status.innerHTML = '<span style="color:#FF6F59;">天気の取得に失敗したよ。時間をおいて試してみてね。</span>';
+    });
+}
+
+const weatherBtn = document.getElementById('weatherBtn');
+if(weatherBtn){
+  weatherBtn.addEventListener('click', ()=>{
+    const status = document.getElementById('weatherStatus');
+    if(!navigator.geolocation){
+      status.innerHTML = '<span style="color:#FF6F59;">この端末では位置情報が使えないみたい…</span>';
+      return;
+    }
+    status.innerHTML = '<span style="color:#6b7c8a;">位置情報を取得中…📍</span>';
+    navigator.geolocation.getCurrentPosition(
+      (pos)=> loadWeather(pos.coords.latitude, pos.coords.longitude),
+      ()=>{ status.innerHTML = '<span style="color:#FF6F59;">位置情報の取得が許可されなかったみたい。ブラウザの設定を確認してね。</span>'; }
+    );
+  });
+}
+
+// ---------- spot data ----------
+const spots = [
+  {
+    name:'仮屋漁港',
+    area:'淡路市 東浦エリア',
+    query:'仮屋漁港 兵庫県淡路市',
+    level:'beginner',
+    levelLabel:'初心者OK',
+    feature:'「タコ釣りの聖地」とも呼ばれる淡路島屈指の人気スポット。漁港内は小魚のおこぼれでエサが豊富なため、タコが集まりやすいのが特徴。地元の常連さんも多く、シーズン中はいつも賑わっている定番の一港。',
+    structure:'荷揚げ場前（小魚が捨てられタコの絶好のエサ場）、波止際の敷石、堤防基礎の際、排水口周辺の半径5m圏内、放置された係留ロープの根元。ロープ周りは事前にロープが海中でどちらに伸びているか確認しておくと根がかりを防げる。',
+    timing:'夏休みシーズンの朝マズメ〜夜間が特に賑わう。日中でも排水口や物陰なら反応あり。混雑時は少し時間帯をずらすと場所を確保しやすい。',
+    rig:'タコエギ2〜3個掛けのオクトパッシングタックルが定番。根の荒い場所も多いので、タコエギはロストする前提で多めに用意しておこう。',
+    tip:'排水口まわり、放置ロープの根元、堤防の基礎沿いを丹念に探ろう。人気ポイントなので夏休みは場所取り合戦になることも。先行者がいる場合は少し離れた場所からスタートし、様子を見ながら詰めていくのがマナー。地元の常連さんに挨拶がてら一声かけると、良いポイントを教えてもらえることもあるよ。',
+    access:'淡路市東浦地区、県道沿いから港へ入れる。駐車は漁業関係者の作業の邪魔にならない場所を選び、路上駐車は厳禁。',
+    caution:'漁船の出入りや漁師さんの作業の邪魔にならないよう道具の置き場所に注意。釣った後のゴミやエサの残りは必ず持ち帰ろう。'
+  },
+  {
+    name:'生穂漁港',
+    area:'洲本市',
+    query:'生穂漁港 兵庫県洲本市',
+    level:'beginner',
+    levelLabel:'初心者OK',
+    feature:'淡路島でも有名なタコ釣りスポットのひとつ。漁船の下や荷揚げ場周辺、係留ロープの根元などタコの隠れ家が豊富で、初心者でも数を伸ばしやすい港として知られている。',
+    structure:'停泊中の漁船の真下、荷揚げ場周辺、係留用ロープの根元、岸壁の継ぎ目や角。障害物の多い場所ほどタコの反応が良い傾向。',
+    timing:'夏場の夜〜朝マズメが鉄板。潮が動き出すタイミングで一気に活性が上がることが多いので、潮見表とにらめっこしながら入るのがコツ。',
+    rig:'タコエギとタコテンヤの二刀流で、その日の活性を見ながらローテーションするのがおすすめ。',
+    tip:'岸壁沿いをゆっくり歩きながら、障害物が多いエリアを重点的に探るのが基本戦術。一箇所に固執せず、反応がなければこまめに移動してポイントを広く探るとチャンスが増えるよ。',
+    access:'洲本市内、津名港周辺エリアの一角。周辺の駐車スペースは限られるため、早めの到着がおすすめ。',
+    caution:'漁船の往来があるエリアなので、係留作業中は仕掛けを投げ入れず少し待とう。漁師さんへの挨拶も忘れずに。'
+  },
+  {
+    name:'佐野漁港（佐野〜塩尾）',
+    area:'南あわじ市',
+    query:'佐野漁港 兵庫県南あわじ市',
+    level:'middle',
+    levelLabel:'中級者向け',
+    feature:'潮通しが良く、適度な潮の動きでタコの活性が上がりやすいエリア。岸壁や桟橋周りが好ポイントで、地元の釣り人からも実績報告が多い場所。',
+    structure:'岸壁・桟橋周り全般。日中は岩陰や桟橋の下にタコが隠れていることが多く、日差しの強い時間帯はこのあたりを重点的に狙うのが効果的。',
+    timing:'潮通しが良いため、潮がしっかり動いている時間帯なら日中でも比較的釣りやすい。朝夕マズメはさらに好条件。',
+    rig:'エギ・テンヤどちらも有効。潮が速い日はテンヤの安定感が活きる。',
+    tip:'桟橋の下や岩陰は日中のタコの隠れ家。仕掛けをその隙間にそっと送り込むイメージで探ってみよう。潮が動き始めるタイミングで急に反応が増えることが多いので、潮見表を見ながら入るタイミングを計画すると効率的。',
+    access:'南あわじ市佐野〜塩尾エリア。周辺道路からのアクセスは良好だが、駐車スペースは地元の方への配慮を忘れずに。',
+    caution:'地元の方の駐車場や作業スペースを塞がないよう注意。桟橋周りは足元が濡れていることもあるので滑りに注意。'
+  },
+  {
+    name:'洲本港',
+    area:'洲本市',
+    query:'洲本港 兵庫県洲本市',
+    level:'beginner',
+    levelLabel:'家族連れ◎',
+    feature:'淡路島最大級の釣り場。トイレ・駐車場完備で足場もよく、初心者や小さなお子さんとの家族連れでも安心。四季を通じて多彩な魚種を狙える万能スポットで、タコ以外の釣りと組み合わせやすいのも魅力。',
+    structure:'広い護岸沿い全域が対象。タコは特に堤防際や敷石まわり、船だまりの陰に多い。',
+    timing:'タコ本命なら夏場の朝夕マズメ〜夜がベスト。ただし施設が充実しているので、日中のファミリーフィッシングでも十分楽しめる。',
+    rig:'お子さんと一緒ならエサ付きのタコテンヤがおすすめ。アタリが分かりやすく、飽きずに楽しめる。',
+    tip:'広い護岸なので、混雑時でも自分のペースで場所を選びやすいのが最大の魅力。タコがすぐに釣れなくても、サビキでアジやサバを狙いながら気長にタコ狙いを続けるスタイルも◎。トイレ・駐車場が近いので小さなお子さん連れでも安心して長時間楽しめる。',
+    access:'洲本市街地からすぐ。トイレ・駐車場完備で、初めての海釣り体験にも向いている。',
+    caution:'混雑する季節は隣の釣り人との間隔や仕掛けの投げる方向に注意。小さなお子さんは足元の柵やヘリから離れないように見守ろう。'
+  },
+  {
+    name:'江崎（江崎灯台周辺）',
+    area:'淡路市（明石海峡側）',
+    query:'江崎灯台 兵庫県淡路市',
+    level:'middle',
+    levelLabel:'中級者向け',
+    feature:'明石海峡に面したエリアで、江崎灯台が目印。潮流の速さが特徴で、大型のタコが上がることもある本格派スポットとして知られる。',
+    structure:'沈み根や敷石まわり、潮通しの良い先端部が中心。潮流が速いぶん、タコもがっしりした個体が多いといわれる。',
+    timing:'潮流が速いため、潮が緩むタイミング（潮止まり前後の短い時間）を狙うのが効率的。冬場は型狙いの本命エリアにもなる。',
+    rig:'根がかりに強い仕掛けを選び、リーダーも太めにしておくと安心。オモリは潮の速さに合わせて重めを用意。',
+    tip:'潮流本流のヨレやカケアガリを意識して探ると反応が出やすい。潮が緩む前後の短いタイミングに集中して手返し良く探るのが攻略のカギ。景色も良いので、明石海峡大橋を眺めながらのんびり竿を出すのも気持ちいいスポット。',
+    access:'淡路市北部、明石海峡大橋にほど近いエリア。灯台周辺の見学者用駐車スペースを利用する場合はマナーを守って。',
+    caution:'潮流が速く足元も滑りやすいので、ライフジャケットの着用を推奨。強風時は特に注意が必要なエリア。'
+  },
+  {
+    name:'松帆・岩屋',
+    area:'淡路市（明石海峡大橋そば）',
+    query:'岩屋漁港 兵庫県淡路市',
+    level:'middle',
+    levelLabel:'中級者向け',
+    feature:'明石海峡大橋を望む景観抜群のエリア。明石海峡は冬でも脂ののった大型マダコで知られる本場に近く、型狙いの人が集まる。',
+    structure:'橋脚周辺の潮目、テトラ帯の隙間、岩屋漁港内の岸壁。潮の変化が大きいポイントほどタコの反応が良い傾向。',
+    timing:'夏場はもちろん、他エリアがオフシーズンになる冬でも大型が期待できるのが最大の特徴。潮見表で大潮・中潮のタイミングを狙おう。',
+    rig:'潮の速さに対応できる重めのタコエギ・テンヤ。根がかり対策にタコジグを併用する人も多い。',
+    tip:'橋の下は潮の変化が非常に大きいポイントなので、潮止まり前後の短い時間に集中して探るのが効果的。タチウオやアジングと合わせて一日中楽しむ人も多く、明石海峡の景色も含めて満足度の高いスポット。大型狙いなら冬場も選択肢に入れてみよう。',
+    access:'淡路市岩屋、明石海峡大橋のたもとエリア。観光地でもあるため駐車場は周辺の有料・無料スペースを事前に確認しておくと安心。',
+    caution:'橋の下は強風・強潮流になりやすいエリア。天候急変時は無理をせず早めに切り上げよう。'
+  },
+  {
+    name:'群家',
+    area:'淡路市',
+    query:'群家漁港 兵庫県淡路市',
+    level:'middle',
+    levelLabel:'中級者向け',
+    feature:'ファミリーフィッシングでサビキ釣りの合間にタコ狙いを楽しむ人も多い、のんびりした雰囲気の漁港。地元利用が中心で、静かに釣りを楽しみたい人向け。',
+    structure:'堤防際、敷石まわり、船だまりの陰。他の人気港ほど混雑しないぶん、じっくり広範囲を探りやすい。',
+    timing:'特に決まった鉄板時間はなく、のんびり派向け。とはいえ朝夕マズメと潮が動く時間帯は基本として押さえておこう。',
+    rig:'サビキ釣りのタックルに船タコ仕掛けを応用しても楽しめる、自由度の高いポイント。専用タックルがなくても手軽に試せる。',
+    tip:'他の人気スポットに比べて情報が少なめな分、自分だけの穴場ポイントを見つける楽しみがある港。サビキで小魚を狙いながら、合間にタコエギを投げてみるといった気軽なスタイルがぴったり。',
+    access:'淡路市群家地区。地元利用中心の静かな漁港なので、駐車スペースは限られる点に注意。',
+    caution:'のどかな漁港なので、地元漁業者の作業スペースやプライベートな係留スペースへの配慮を忘れずに。'
+  },
+  {
+    name:'福良メガフロート海釣り公園',
+    area:'南あわじ市 福良沖',
+    query:'メガフロート海釣り公園 南あわじ市',
+    level:'beginner',
+    levelLabel:'手ぶらでOK',
+    feature:'鳴門大橋を望む絶景ロケーションの海上釣り施設。レンタル釣具やエサ販売があり、手ぶらでも気軽に楽しめる、はじめての海釣り体験にぴったりのスポット。',
+    structure:'浮桟橋（フロート）から海面まで一直線に仕掛けを落とせる構造。いけす周辺や浮体の陰にタコが寄ることも。',
+    timing:'施設なので営業時間内であれば時間帯を選ばず楽しめる。タコ本命なら夏場が狙い目。',
+    rig:'レンタル竿にタコ用の仕掛けを追加購入して対応可能。スタッフに相談すればその日のおすすめ仕掛けを教えてもらえることも。',
+    tip:'無料駐車場（約180台）完備で、はじめての海釣り体験にも最適。タコ以外にも季節に応じてさまざまな魚種が狙えるので、家族の中でタコ担当・魚担当と分担して楽しむのもおすすめ。景色が良いので、釣れなくても写真映えする一日になるはず。',
+    access:'南あわじ市福良沖。専用の駐車場・受付があり、施設利用料が必要（レンタル釣具・エサ代は別途）。',
+    caution:'施設の利用時間・料金・レンタル品の有無は事前にホームページ等で確認しておこう。'
+  },
+];
+
+const spotList = document.getElementById('spotList');
+spots.forEach(s=>{
+  const div = document.createElement('div');
+  div.className='card spot-card';
+  div.innerHTML = `
+    <div class="card-inner">
+      <h3>${s.name} <span class="tag ${s.level}">${s.levelLabel}</span></h3>
+      <div class="spot-area">📍 ${s.area}</div>
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=${encodeURIComponent(s.query)}&output=embed"></iframe>
+      <div class="spot-feature">${s.feature}</div>
+      <div class="spot-detail-grid">
+        <div class="spot-detail-item"><b>🎯 狙うポイント</b>${s.structure}</div>
+        <div class="spot-detail-item"><b>⏰ ベストタイミング</b>${s.timing}</div>
+        <div class="spot-detail-item"><b>🎣 おすすめ仕掛け</b>${s.rig}</div>
+        <div class="spot-detail-item"><b>🚗 アクセス</b>${s.access}</div>
+      </div>
+      <div class="spot-tip"><b>攻略のヒント：</b>${s.tip}</div>
+      <div class="spot-tip"><b>⚠️ 注意点：</b>${s.caution}</div>
+    </div>`;
+  spotList.appendChild(div);
+});
+
+// ---------- culture data ----------
+const cultureCategories = [
+  {
+    title:'📜 歴史・食文化',
+    items:[
+      {emoji:'🏺', title:'弥生時代からの「蛸壺漁」', text:'岩穴に潜む習性を利用した蛸壺漁は弥生時代にはすでに行われていたとされ、大阪湾岸の遺跡からは蛸壺用の土器が数多く発掘されている。日本人とタコの付き合いは2000年以上に及ぶ。'},
+      {emoji:'👑', title:'平安・鎌倉時代は高級食材だった', text:'日本最古級の料理書『厨事類記』には「焼蛸」という料理が登場し、タコは伊勢神宮への神饌（お供え物）や足利将軍家の饗応料理にも用いられた、当時は特別な食材だった。'},
+      {emoji:'👹', title:'海外では「デビルフィッシュ」', text:'西洋では長らく「悪魔の魚」と呼ばれ敬遠されてきたタコ。一方で日本は世界のタコ消費量の約半分を占めるといわれる、正真正銘のタコ好き大国。'},
+      {emoji:'🍳', title:'明石焼きの誕生秘話', text:'江戸時代の天保年間、明石で装飾品「明石玉」を作る過程で余った卵黄を使い、小麦粉とタコを混ぜて焼いたのが明石焼きの起源とされている。'},
+      {emoji:'🐙', title:'たこ焼き誕生は1935年', text:'大阪「会津屋」の初代・遠藤留吉が、明石焼きにヒントを得てラヂオ焼きにタコを入れたのが「たこ焼き」の始まり。以来、大阪のソウルフードとして全国に広まった。'},
+      {emoji:'🌊', title:'佐島の地ダコなど地域ブランド', text:'神奈川県の「佐島の地ダコ」のように、各地でタコが地域ブランドとして認定・振興されている例も多い。'},
+    ]
+  },
+  {
+    title:'📖 伝説・物語',
+    items:[
+      {emoji:'🙏', title:'京都・蛸薬師堂の孝行譚', text:'病気の母のために戒律を破ってタコを買った僧・善光の孝行譚に由来するお堂。本尊の薬師如来は「蛸薬師」の名で親しまれ、今も病気平癒祈願で参拝者が絶えない。'},
+      {emoji:'🌀', title:'北欧神話の怪物「クラーケン」', text:'船を襲うといわれる伝説の海の怪物クラーケンは、タコやイカが元になったモデルという説が有力。海の未知への畏怖がこうした伝説を生んだ。'},
+      {emoji:'📚', title:'ヴィクトル・ユゴー『海に働く人々』', text:'フランスの文豪ユゴーによるこの小説には、主人公が巨大な蛸と格闘する場面が登場し、西洋文学における「恐ろしい海の生物」のイメージを決定づけた一作として知られる。'},
+      {emoji:'🎨', title:'浮世絵にも登場するタコ', text:'葛飾北斎をはじめ、江戸時代の浮世絵師たちはタコを題材にした作品を数多く残しており、日本美術における身近なモチーフのひとつだった。'},
+    ]
+  },
+  {
+    title:'🎬 映画・エンタメ',
+    items:[
+      {emoji:'🏆', title:'『オクトパスの神秘』がアカデミー賞受賞', text:'南アフリカのダイバーと1匹のタコとの交流を描いたNetflixドキュメンタリー『My Octopus Teacher』は2021年、米アカデミー賞長編ドキュメンタリー部門を受賞した話題作。'},
+      {emoji:'⚽', title:'2010年W杯の予言タコ「パウルくん」', text:'ドイツの水族館で飼育されていたタコのパウルは、2010年南アフリカW杯でドイツ代表の全試合の勝敗を的中させ、世界的な人気者になった。'},
+      {emoji:'🧽', title:'スポンジボブの隣人は実はタコ', text:'見た目はイカ風だけど、アニメ『スポンジ・ボブ』のご近所さん「イカルド（スクィッドワード）」は、実は設定上タコというトリビアがある。'},
+      {emoji:'🎣', title:'ディズニー映画にも人気タコキャラ', text:'『ファインディング・ドリー』に登場する擬態の達人タコ「ハンク」など、映画の世界でもタコは個性的なキャラクターとして愛されている。'},
+    ]
+  },
+  {
+    title:'💬 ことば・雑学',
+    items:[
+      {emoji:'📈', title:'「タコ足配当」という金融用語', text:'タコが自分の足を食べるという俗信になぞらえ、利益が出ていないのに元本を取り崩して配当を出すことを「タコ足配当」と呼ぶ。実際のタコの自傷行為はストレスが原因とされ、飢餓とは関係ないことが分かっている。'},
+      {emoji:'📅', title:'octopus と October の意外な共通点', text:'ラテン語で「8」を意味する"oct"はoctopus（8本足）の語源。実はOctober（10月）も同じ"oct"に由来し、かつて3月始まりの暦で8番目の月だったことにちなむ、言葉の面白い偶然。'},
+      {emoji:'🥥', title:'ヤシガラダコの「道具使用」', text:'2009年に発表された研究で、あるタコの仲間がココナッツの殻を持ち運んで身を隠す道具として使う様子が観察され、無脊椎動物の道具使用として世界的に話題になった。'},
+      {emoji:'🐙', title:'寿司ネタとしても大人気', text:'茹でダコの弾力ある食感は寿司ネタとしても定番で、コリコリとした食感と甘みのある味わいが特徴。世界に誇る日本の海の幸のひとつ。'},
+      {emoji:'🌍', title:'世界のタコ消費を支える輸入元', text:'国内の漁獲だけでは足りず、日本はモロッコやモーリタニアなど西アフリカ諸国から多くのタコを輸入しており、まさに「タコ消費大国」の名にふさわしい規模。'},
+      {emoji:'🦑', title:'一番身近な仲間は「イカ」', text:'タコと同じ頭足類の仲間であるイカは、足が10本（うち2本は長い触腕）あるのに対し、タコは8本。似ているようで足の数からして違う、海のいとこ同士。'},
+    ]
+  },
+];
+
+const cultureList = document.getElementById('cultureList');
+if(cultureList){
+  cultureCategories.forEach(cat=>{
+    const catDiv = document.createElement('div');
+    catDiv.className = 'link-group';
+    const h3 = document.createElement('h3');
+    h3.textContent = cat.title;
+    catDiv.appendChild(h3);
+    const grid = document.createElement('div');
+    grid.className = 'fact-grid';
+    cat.items.forEach(it=>{
+      const card = document.createElement('div');
+      card.className = 'fact-card';
+      card.innerHTML = `<div class="emoji">${it.emoji}</div><h4>${it.title}</h4><p>${it.text}</p>`;
+      grid.appendChild(card);
+    });
+    catDiv.appendChild(grid);
+    cultureList.appendChild(catDiv);
+  });
+}
+
+// ---------- quiz ----------
+document.getElementById('quizOpts').addEventListener('click', (e)=>{
+  if(e.target.tagName!=='BUTTON') return;
+  const buttons = e.target.parentElement.querySelectorAll('button');
+  buttons.forEach(b=>b.disabled=true);
+  const result = document.getElementById('quizResult');
+  if(e.target.dataset.correct==='true'){
+    e.target.classList.add('correct');
+    result.textContent = '🎉 正解！タコには心臓が3つ、しかも血は青いんだよ！';
+  } else {
+    e.target.classList.add('wrong');
+    buttons.forEach(b=>{ if(b.dataset.correct==='true') b.classList.add('correct'); });
+    result.textContent = '😮 おしい！正解は「3つ」でした。青い血にもびっくり！';
+  }
+});
+</script>
+</body>
+</html>
